@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import pb from '../lib/pb'
 import { formatProjectDate } from '../lib/projects'
+import ProjectDonate from './ProjectDonate'
 
 function Project() {
     const { slug } = useParams()
@@ -56,7 +57,9 @@ function Project() {
                 const galleryFiles = Array.isArray(record.gallery) ? record.gallery : record.gallery ? [record.gallery] : []
                 const joinUrl = String(record.joinurl || '').trim()
                 setProject({
+                    id: record.id,
                     title: record.title,
+                    donations: record.donations === true,
                     joinUrl: /^https?:\/\//i.test(joinUrl) ? joinUrl : '',
                     description: record.description,
                     activities: record.activities,
@@ -240,6 +243,7 @@ function Project() {
                     </div>
                 )}
             </motion.section>
+            {project.donations && <ProjectDonate projectId={project.id} title={project.title} />}
         </>
     )
 }
