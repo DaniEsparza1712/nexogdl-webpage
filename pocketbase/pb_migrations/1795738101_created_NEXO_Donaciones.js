@@ -1,5 +1,14 @@
 /// <reference path="../pb_data/types.d.ts" />
 migrate((app) => {
+  try {
+    app.findCollectionByNameOrId("NEXO_Donaciones")
+    return
+  } catch (err) {
+    // The collection is created below.
+  }
+
+  const projects = app.findCollectionByNameOrId("NEXO_Proyectos")
+
   const collection = new Collection({
     "createRule": null,
     "deleteRule": null,
@@ -21,7 +30,7 @@ migrate((app) => {
       },
       {
         "cascadeDelete": false,
-        "collectionId": "pbc_640422059",
+        "collectionId": projects.id,
         "help": "",
         "hidden": false,
         "id": "relation9102847163",
@@ -61,11 +70,11 @@ migrate((app) => {
         "type": "text"
       },
       {
-        "exceptDomains": [],
+        "exceptDomains": null,
         "hidden": false,
         "id": "email9102847166",
         "name": "donor_email",
-        "onlyDomains": [],
+        "onlyDomains": null,
         "presentable": false,
         "required": true,
         "system": false,
@@ -149,7 +158,7 @@ migrate((app) => {
 
   return app.save(collection)
 }, (app) => {
-  const collection = app.findCollectionByNameOrId("pbc_9102847162")
+  const collection = app.findCollectionByNameOrId("NEXO_Donaciones")
 
   return app.delete(collection)
 })

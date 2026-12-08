@@ -15,7 +15,16 @@ function Footer(){
             {/*Contact info*/}
             <div>
                 <h3 style={{color: 'black'}}><b>NEXO</b> Gdl</h3>
-                <p className='contact-text'>contacto</p>
+                <p className='footer-follow'>Síguenos:</p>
+                <a
+                    className='footer-social'
+                    href='https://www.instagram.com/nexoo.gdl?lqvp=MTV6cDZrMnpxZTZ1OA=='
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label='Instagram de NEXO Gdl'
+                >
+                    <img src='/ig.png' alt='Instagram' />
+                </a>
             </div>
             {/*Learn more*/}
             <div>

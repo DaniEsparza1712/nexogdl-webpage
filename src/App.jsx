@@ -5,6 +5,7 @@ import About from './pages/About'
 import Projects from './pages/Projects'
 import Calendar from './pages/Calendar'
 import Project from './components/Project'
+import Donaciones from './pages/Donaciones'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
@@ -19,6 +20,7 @@ function App() {
           <Route path='/about' element={<About/>} />
           <Route path='/proyectos' element={<Projects/>} />
           <Route path='/calendarios' element={<Calendar/>} />
+          <Route path='/donaciones' element={<Donaciones/>} />
           <Route path='/proyectos/:slug' element={<Project/>} />
         </Routes>
         <Footer />
