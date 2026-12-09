@@ -1661,9 +1661,25 @@ body{
     }
 }
 
-.donate-page h1{
+.donate-page h1,
+.donate-page h2{
     margin: 0 0 12px;
     color: #ffffff;
+    font-size: 52px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+
+    @media (max-width: 1024px) {
+        font-size: 36px;
+    }
+}
+
+.donate-page.is-embedded{
+    padding-top: 64px;
+
+    @media (max-width: 768px) {
+        padding-top: 48px;
+    }
 }
 
 .donate-intro{
@@ -1697,6 +1713,26 @@ body{
             "submit";
         gap: 18px;
     }
+}
+
+.donate-panel.is-locked{
+    grid-template-areas:
+        "options fields"
+        "submit submit";
+
+    @media (max-width: 768px) {
+        grid-template-areas:
+            "options"
+            "fields"
+            "submit";
+    }
+}
+
+.donate-panel.is-locked:not(:has(.donate-options)){
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "fields"
+        "submit";
 }
 
 .donate-project{

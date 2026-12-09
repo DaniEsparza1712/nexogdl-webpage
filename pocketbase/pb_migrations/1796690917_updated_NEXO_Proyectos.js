@@ -2,6 +2,12 @@
 migrate((app) => {
   const collection = app.findCollectionByNameOrId("pbc_640422059")
 
+  try {
+    if (collection.fields.getByName("donation_options")) return
+  } catch (err) {
+    // The relation is added below.
+  }
+
   // add field
   collection.fields.addAt(15, new Field({
     "cascadeDelete": false,

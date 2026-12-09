@@ -2,6 +2,12 @@
 migrate((app) => {
   const collection = app.findCollectionByNameOrId("pbc_2956645874")
 
+  try {
+    if (collection.fields.getByName("concept")) return
+  } catch (err) {
+    // The concept field is added below.
+  }
+
   // add field
   collection.fields.addAt(1, new Field({
     "autogeneratePattern": "",

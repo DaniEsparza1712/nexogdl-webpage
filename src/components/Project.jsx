@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import pb from '../lib/pb'
 import { formatProjectDate } from '../lib/projects'
+import DonateForm, { mapDonationOptions } from './DonateForm'
 
 function Project() {
     const { slug } = useParams()
@@ -19,7 +20,7 @@ function Project() {
 
         pb.collection('NEXO_Proyectos')
             .getFirstListItem(pb.filter('slug = {:slug} && published = true', { slug }), {
-                expand: 'dates,leads',
+                expand: 'dates,leads,donation_options',
             })
             .then((record) => {
                 if (!active) return
@@ -58,6 +59,8 @@ function Project() {
                 setProject({
                     id: record.id,
                     title: record.title,
+                    donations: record.donations === true,
+                    donationOptions: mapDonationOptions(record.expand?.donation_options),
                     joinUrl: /^https?:\/\//i.test(joinUrl) ? joinUrl : '',
                     description: record.description,
                     activities: record.activities,
@@ -241,6 +244,17 @@ function Project() {
                     </div>
                 )}
             </motion.section>
+            {project.donations && (
+                <DonateForm
+                    key={project.id}
+                    embedded
+                    lockedProject={{
+                        id: project.id,
+                        title: project.title,
+                        options: project.donationOptions,
+                    }}
+                />
+            )}
         </>
     )
 }

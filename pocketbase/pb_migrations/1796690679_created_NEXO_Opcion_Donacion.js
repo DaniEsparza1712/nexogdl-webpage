@@ -1,5 +1,12 @@
 /// <reference path="../pb_data/types.d.ts" />
 migrate((app) => {
+  try {
+    app.findCollectionByNameOrId("NEXO_Opcion_Donacion")
+    return
+  } catch (err) {
+    // The collection is created below.
+  }
+
   const collection = new Collection({
     "createRule": null,
     "deleteRule": null,
