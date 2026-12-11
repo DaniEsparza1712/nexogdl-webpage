@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar'
+import DonateBar from './components/DonateBar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -24,6 +25,7 @@ function App() {
           <Route path='/proyectos/:slug' element={<Project/>} />
         </Routes>
         <Footer />
+        <DonateBar />
       </BrowserRouter>
     </>
   )

@@ -31,7 +31,6 @@ function Navbar(){
                 <Link to='/proyectos' onClick={closeMenu}><p className='navbar-text'>Proyectos</p></Link>
                 <Link to='/calendarios' onClick={closeMenu}><p className='navbar-text'>Calendario</p></Link>
                 <Link to='/about' onClick={closeMenu}><p className='navbar-text'>Conoce más</p></Link>
-                <Link to='/donaciones' className='navbar-donate' onClick={closeMenu}>Donar</Link>
             </nav>
         </div>
     );

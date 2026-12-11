@@ -26,12 +26,6 @@ function Footer(){
                     <img src='/ig.png' alt='Instagram' />
                 </a>
             </div>
-            {/*Learn more*/}
-            <div>
-                <h3 style={{color: 'black'}}><b>Conoce más</b></h3>
-                <Link to='/about'><p className='contact-link'>Nosotros</p></Link>
-                <span onClick={() => goToSection('games')}><p className='contact-link'>Proyectos</p></span>
-            </div>
         </div>
     )
 }

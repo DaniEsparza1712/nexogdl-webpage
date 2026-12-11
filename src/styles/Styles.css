@@ -47,20 +47,64 @@ body{
     text-decoration: none;
 }
 
-.navbar-donate{
+.donate-float{
+    position: fixed;
+    z-index: 100;
+    right: 48px;
+    bottom: 24px;
     display: inline-flex;
     align-items: center;
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: #13a695;
+    justify-content: center;
+    gap: 10px;
+    min-width: 196px;
+    padding: 16px 32px;
+    border: 2px solid #13a695;
+    border-radius: 24px;
+    background: #173b70;
     color: #ffffff;
+    font-size: 1.2rem;
     font-weight: 650;
     line-height: 1.2;
+    text-decoration: none;
+    box-shadow:
+        0 0 0 3px #173b70,
+        0 0 0 4px rgba(255, 255, 255, 0.55),
+        0 14px 32px rgba(23, 59, 112, 0.55);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.navbar-donate:hover{
-    background: #0c7f72;
+.donate-float svg{
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.donate-float:hover{
+    background: #102a52;
+    border-color: #13a695;
     color: #ffffff;
+    box-shadow:
+        0 0 0 3px #102a52,
+        0 0 0 4px rgba(255, 255, 255, 0.55),
+        0 14px 32px rgba(23, 59, 112, 0.55);
+    transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+    .donate-float{
+        right: 16px;
+        bottom: 16px;
+        gap: 8px;
+        min-width: 0;
+        padding: 12px 20px;
+        font-size: 1.05rem;
+    }
+
+    .donate-float svg{
+        width: 18px;
+        height: 18px;
+    }
 }
 
 .navbar-logo{
@@ -163,11 +207,6 @@ body{
     .navbar-links .navbar-text{
         padding: 14px 4px;
         font-size: 1.05rem;
-    }
-
-    .navbar-donate{
-        align-self: flex-start;
-        margin: 8px 0 4px;
     }
 }
 
